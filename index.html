@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moon Wood — Próximamente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --bg:       #090705;
+  --bg2:      #120E09;
+  --bg3:      #1C1510;
+  --wd:       #6B3015;
+  --wm:       #9A5225;
+  --ww:       #B86D2E;
+  --wa:       #D09048;
+  --wl:       #E8C080;
+  --cream:    #F4EBD0;
+  --cdim:     rgba(244,235,208,.62);
+  --cmuted:   rgba(244,235,208,.30);
+  --green:    #1E2E20;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden}
+
+/* grain overlay */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:1.5rem 3rem;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(to bottom,rgba(9,7,5,.85),transparent);backdrop-filter:blur(0)}
+.nav-brand{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:400;letter-spacing:.3em;text-transform:uppercase}
+.nav-right{display:flex;align-items:center;gap:2rem}
+.nav-link{font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:var(--cdim);text-decoration:none;transition:color .3s}
+.nav-link:hover{color:var(--wa)}
+
+/* ── HERO ── */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center;overflow:hidden}
+
+.rings-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.rings-bg svg{width:min(160vw,160vh);height:min(160vw,160vh);opacity:.09;animation:slow-spin 200s linear infinite}
+@keyframes slow-spin{to{transform:rotate(360deg)}}
+
+.vignette{position:absolute;inset:0;background:radial-gradient(ellipse 65% 65% at 50% 50%,transparent 10%,rgba(9,7,5,.6) 55%,var(--bg) 78%);pointer-events:none}
+
+.hero-content{position:relative;z-index:2;max-width:700px}
+
+.logo-wrap{width:96px;height:96px;margin:0 auto 2.5rem;opacity:0;animation:fade-up .9s ease .2s forwards}
+
+.eyebrow{font-size:.63rem;letter-spacing:.48em;text-transform:uppercase;color:var(--wa);margin-bottom:1.5rem;opacity:0;animation:fade-up .9s ease .5s forwards}
+
+h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(3.4rem,9vw,7.5rem);line-height:.93;letter-spacing:-.025em;margin-bottom:1.75rem;opacity:0;animation:fade-up .9s ease .72s forwards}
+h1 em{font-style:italic;color:var(--wa)}
+
+.hero-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1rem,2.3vw,1.35rem);color:var(--cdim);margin-bottom:3.5rem;line-height:1.7;opacity:0;animation:fade-up .9s ease 1s forwards}
+
+.email-form{display:flex;max-width:400px;margin:0 auto;opacity:0;animation:fade-up .9s ease 1.2s forwards}
+.email-form input{flex:1;background:rgba(244,235,208,.07);border:1px solid rgba(244,235,208,.18);border-right:none;color:var(--cream);font-family:'Jost',sans-serif;font-weight:300;font-size:.82rem;letter-spacing:.05em;padding:.9rem 1.25rem;outline:none;border-radius:2px 0 0 2px;transition:border-color .3s}
+.email-form input::placeholder{color:var(--cmuted)}
+.email-form input:focus{border-color:rgba(208,144,72,.55)}
+.email-form button{background:var(--ww);border:1px solid var(--ww);color:var(--bg);font-family:'Jost',sans-serif;font-weight:500;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;padding:.9rem 1.6rem;cursor:pointer;border-radius:0 2px 2px 0;transition:background .3s,border-color .3s;white-space:nowrap}
+.email-form button:hover{background:var(--wa);border-color:var(--wa)}
+
+.email-form button.success{background:#2E4A30;border-color:#2E4A30;color:var(--cream);letter-spacing:.15em}
+.email-form button.error{background:#5A1A18;border-color:#5A1A18}
+
+.scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:.6rem;opacity:0;animation:fade-in 1s ease 2.4s forwards}
+.scroll-hint span{font-size:.55rem;letter-spacing:.42em;text-transform:uppercase;color:var(--cmuted)}
+.scroll-line{width:1px;height:38px;background:linear-gradient(to bottom,var(--wa),transparent);animation:line-pulse 2s ease-in-out infinite}
+@keyframes line-pulse{0%,100%{opacity:.3;transform:scaleY(.9)}50%{opacity:.9;transform:scaleY(1.1)}}
+
+/* ── COUNTER STRIP ── */
+.counter-strip{background:var(--bg2);border-top:1px solid rgba(244,235,208,.07);border-bottom:1px solid rgba(244,235,208,.07);padding:2.2rem 2rem;display:flex;justify-content:center;gap:5rem;flex-wrap:wrap}
+.counter-item{text-align:center}
+.counter-num{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;color:var(--wa);line-height:1;display:block}
+.counter-label{font-size:.6rem;letter-spacing:.38em;text-transform:uppercase;color:var(--cmuted);margin-top:.35rem;display:block}
+
+/* ── SECTION COMMON ── */
+.section-eyebrow{text-align:center;font-size:.6rem;letter-spacing:.48em;text-transform:uppercase;color:var(--wa);margin-bottom:1rem}
+.section-title{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2.4rem,5.5vw,4rem);text-align:center;line-height:1.0;margin-bottom:.75rem}
+.section-desc{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1rem,2vw,1.2rem);color:var(--cdim);text-align:center;max-width:460px;margin:0 auto 5rem;line-height:1.8}
+
+/* ── PRODUCTS ── */
+.products{padding:7rem 2rem 8rem;max-width:1180px;margin:0 auto}
+
+.boards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;align-items:end}
+@media(max-width:700px){.boards-grid{grid-template-columns:1fr;gap:4.5rem}}
+
+.board-card{text-align:center}
+.board-visual{width:100%;filter:drop-shadow(0 22px 36px rgba(0,0,0,.75));transition:transform .65s cubic-bezier(.34,1.4,.64,1),filter .65s ease;will-change:transform}
+.board-card:hover .board-visual{transform:translateY(-12px);filter:drop-shadow(0 40px 58px rgba(0,0,0,.9))}
+.board-card.featured .board-visual{transform:scale(1.1);filter:drop-shadow(0 32px 48px rgba(0,0,0,.8))}
+.board-card.featured:hover .board-visual{transform:translateY(-12px) scale(1.1);filter:drop-shadow(0 48px 64px rgba(0,0,0,.9))}
+
+.board-badge{display:inline-block;font-size:.56rem;letter-spacing:.35em;text-transform:uppercase;color:var(--wa);border:1px solid rgba(208,144,72,.28);padding:.3rem .85rem;border-radius:2px;margin-bottom:.85rem}
+.board-name{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:400;margin-bottom:.3rem}
+.board-species{font-size:.78rem;color:var(--cdim);letter-spacing:.09em}
+
+/* ── CRAFT STRIP ── */
+.craft-strip{background:var(--bg3);padding:5.5rem 2rem;overflow:hidden}
+.craft-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+@media(max-width:700px){.craft-inner{grid-template-columns:1fr}}
+
+.craft-text .section-title{text-align:left}
+.craft-text .section-desc{text-align:left;margin:0 0 2rem}
+.craft-text p{font-size:.87rem;line-height:2.1;color:var(--cdim);letter-spacing:.03em}
+
+.craft-list{list-style:none;margin-top:2rem}
+.craft-list li{font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:var(--cdim);padding:.6rem 0;border-bottom:1px solid rgba(244,235,208,.06);display:flex;align-items:center;gap:1rem}
+.craft-list li::before{content:'';display:block;width:22px;height:1px;background:var(--wa);flex-shrink:0}
+
+.craft-visual-wrap{position:relative;display:flex;align-items:center;justify-content:center;padding:2rem}
+
+/* ── STORY ── */
+.story{padding:8rem 2rem;text-align:center}
+.story-inner{max-width:600px;margin:0 auto}
+.story-quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(2rem,5vw,3.4rem);line-height:1.2;margin-bottom:3rem}
+.story-quote mark{background:none;color:var(--wa)}
+.story-body{font-size:.87rem;line-height:2.1;color:var(--cdim);letter-spacing:.03em}
+
+/* ── SECOND CTA ── */
+.second-cta{padding:6rem 2rem;background:var(--bg2);text-align:center}
+.second-cta .section-title{margin-bottom:2.5rem}
+.cta-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;color:var(--cdim);margin-bottom:3rem;line-height:1.6}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid rgba(244,235,208,.07);padding:3.5rem 2rem 2.5rem;text-align:center}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;letter-spacing:.32em;text-transform:uppercase;margin-bottom:2rem}
+.footer-links{display:flex;justify-content:center;gap:2.5rem;list-style:none;margin-bottom:2.5rem;flex-wrap:wrap}
+.footer-links a{font-size:.6rem;letter-spacing:.32em;text-transform:uppercase;color:var(--cmuted);text-decoration:none;transition:color .3s}
+.footer-links a:hover{color:var(--wa)}
+.footer-copy{font-size:.7rem;color:var(--cmuted)}
+
+/* ── DIVIDER ── */
+.ornament{text-align:center;padding:2rem 0;color:var(--wa);opacity:.5;font-size:.8rem;letter-spacing:.5em}
+
+/* ── ANIMATIONS ── */
+@keyframes fade-up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+.delay-1{transition-delay:.12s}
+.delay-2{transition-delay:.24s}
+.delay-3{transition-delay:.38s}
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Moon Wood</div>
+  <div class="nav-right">
+    <a href="https://www.instagram.com/moonwood.co" target="_blank" rel="noopener" class="nav-link">Instagram</a>
+    <a href="#notify" class="nav-link">Recibir Notificación</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════ HERO ══════════════════════════════ -->
+<section class="hero">
+
+  <!-- Giant tree rings background -->
+  <div class="rings-bg">
+    <svg viewBox="0 0 900 900" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <!-- outer bark -->
+      <ellipse cx="450" cy="450" rx="440" ry="432" stroke="#7A4018" stroke-width="9"/>
+      <ellipse cx="450" cy="450" rx="430" ry="422" stroke="#5C3010" stroke-width="1.2"/>
+      <!-- growth rings -->
+      <ellipse cx="450" cy="450" rx="408" ry="400" stroke="#7A4018" stroke-width="1.5"/>
+      <ellipse cx="450" cy="450" rx="383" ry="375" stroke="#6B3815" stroke-width="1.0"/>
+      <ellipse cx="450" cy="450" rx="356" ry="348" stroke="#8B4820" stroke-width="1.8"/>
+      <ellipse cx="450" cy="450" rx="328" ry="320" stroke="#7A4018" stroke-width="1.0"/>
+      <ellipse cx="450" cy="450" rx="300" ry="292" stroke="#9A5228" stroke-width="1.5"/>
+      <ellipse cx="450" cy="450" rx="271" ry="263" stroke="#7A4018" stroke-width="1.2"/>
+      <ellipse cx="450" cy="450" rx="244" ry="237" stroke="#8B4820" stroke-width="1.8"/>
+      <ellipse cx="450" cy="450" rx="215" ry="208" stroke="#7A4018" stroke-width="1.0"/>
+      <ellipse cx="450" cy="450" rx="188" ry="182" stroke="#9A5228" stroke-width="1.5"/>
+      <ellipse cx="450" cy="450" rx="160" ry="154" stroke="#7A4018" stroke-width="1.2"/>
+      <ellipse cx="450" cy="450" rx="134" ry="129" stroke="#8B4820" stroke-width="1.8"/>
+      <ellipse cx="450" cy="450" rx="108" ry="104" stroke="#7A4018" stroke-width="1.0"/>
+      <ellipse cx="450" cy="450" rx="82"  ry="79"  stroke="#9A5228" stroke-width="1.4"/>
+      <ellipse cx="450" cy="450" rx="58"  ry="56"  stroke="#7A4018" stroke-width="1.2"/>
+      <ellipse cx="450" cy="450" rx="36"  ry="35"  stroke="#8B4820" stroke-width="1.6"/>
+      <ellipse cx="450" cy="450" rx="18"  ry="17"  stroke="#9A5228" stroke-width="2"/>
+      <!-- medullary rays -->
+      <line x1="450" y1="8"   x2="450" y2="892" stroke="#8B4820" stroke-width=".45" opacity=".6"/>
+      <line x1="8"   y1="450" x2="892" y2="450" stroke="#8B4820" stroke-width=".45" opacity=".6"/>
+      <line x1="65"  y1="65"  x2="835" y2="835" stroke="#8B4820" stroke-width=".35" opacity=".45"/>
+      <line x1="835" y1="65"  x2="65"  y2="835" stroke="#8B4820" stroke-width=".35" opacity=".45"/>
+      <line x1="220" y1="18"  x2="680" y2="882" stroke="#8B4820" stroke-width=".28" opacity=".3"/>
+      <line x1="680" y1="18"  x2="220" y2="882" stroke="#8B4820" stroke-width=".28" opacity=".3"/>
+      <line x1="18"  y1="280" x2="882" y2="620" stroke="#8B4820" stroke-width=".28" opacity=".25"/>
+      <line x1="18"  y1="620" x2="882" y2="280" stroke="#8B4820" stroke-width=".28" opacity=".25"/>
+      <!-- natural crack -->
+      <path d="M450 8 Q447 120 450 230 Q453 340 449 450" stroke="#4A2010" stroke-width=".9" fill="none" opacity=".8"/>
+      <path d="M449 450 Q451 540 455 620 Q460 720 458 892" stroke="#4A2010" stroke-width=".6" fill="none" opacity=".5"/>
+    </svg>
+  </div>
+
+  <div class="vignette"></div>
+
+  <div class="hero-content">
+    <!-- Logo (recreated) -->
+    <div class="logo-wrap">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="cc"><circle cx="100" cy="100" r="88"/></clipPath>
+          <radialGradient id="rg" cx="45%" cy="40%">
+            <stop offset="0%" stop-color="#5C3218"/>
+            <stop offset="100%" stop-color="#2A1208"/>
+          </radialGradient>
+        </defs>
+        <!-- base -->
+        <circle cx="100" cy="100" r="92" fill="#1A0C06"/>
+        <circle cx="100" cy="100" r="88" fill="url(#rg)"/>
+        <!-- rings clipped -->
+        <g clip-path="url(#cc)" fill="none">
+          <ellipse cx="100" cy="100" rx="82" ry="80" stroke="#9A5228" stroke-width="1.2"/>
+          <ellipse cx="100" cy="100" rx="70" ry="68" stroke="#7A4018" stroke-width="1.6"/>
+          <ellipse cx="100" cy="100" rx="59" ry="57" stroke="#8B4820" stroke-width="1.0"/>
+          <ellipse cx="100" cy="100" rx="48" ry="47" stroke="#9A5228" stroke-width="1.4"/>
+          <ellipse cx="100" cy="100" rx="37" ry="36" stroke="#7A4018" stroke-width="1.0"/>
+          <ellipse cx="100" cy="100" rx="27" ry="26" stroke="#8B4820" stroke-width="1.2"/>
+          <ellipse cx="100" cy="100" rx="17" ry="17" stroke="#7A4018" stroke-width="1.0"/>
+          <ellipse cx="100" cy="100" rx="8"  ry="8"  stroke="#9A5228" stroke-width="1.3"/>
+          <!-- rays -->
+          <line x1="100" y1="12" x2="100" y2="188" stroke="#5C2E10" stroke-width=".6" opacity=".7"/>
+          <line x1="12"  y1="100" x2="188" y2="100" stroke="#5C2E10" stroke-width=".5" opacity=".55"/>
+          <line x1="37"  y1="37"  x2="163" y2="163" stroke="#5C2E10" stroke-width=".4" opacity=".45"/>
+          <line x1="163" y1="37"  x2="37"  y2="163" stroke="#5C2E10" stroke-width=".4" opacity=".45"/>
+          <!-- crack -->
+          <path d="M100 12 Q98 55 100 88 Q102 98 100 100" stroke="#3A1A08" stroke-width=".9" opacity=".85"/>
+        </g>
+        <!-- border rings -->
+        <circle cx="100" cy="100" r="92" fill="none" stroke="#5C3015" stroke-width="3.5"/>
+        <circle cx="100" cy="100" r="88" fill="none" stroke="#8B4820" stroke-width="1"/>
+        <circle cx="100" cy="100" r="84" fill="none" stroke="#5C3015" stroke-width=".5"/>
+        <!-- text pill -->
+        <rect x="26" y="76" width="148" height="48" rx="3" fill="#160C05" opacity=".88"/>
+        <text x="100" y="94" text-anchor="middle" font-family="'Jost',sans-serif" font-weight="500" font-size="15" letter-spacing="5" fill="#F4EBD0">MOON</text>
+        <text x="100" y="113" text-anchor="middle" font-family="'Jost',sans-serif" font-weight="500" font-size="15" letter-spacing="5" fill="#F4EBD0">WOOD</text>
+      </svg>
+    </div>
+
+    <p class="eyebrow">Artículos de Cocina Artesanales</p>
+
+    <h1>
+      Hechos a<br>
+      <em>mano.</em><br>
+      Construidos para<br>
+      durar.
+    </h1>
+
+    <p class="hero-sub">
+      Tablas de corte artesanales y productos de madera,<br>próximamente. Sé el primero en enterarte.
+    </p>
+
+    <div class="email-form" id="notify">
+      <input type="email" placeholder="tu@email.com" id="hero-email" autocomplete="email">
+      <button id="hero-btn" onclick="handleSignup('hero-email','hero-btn')">Notifícame</button>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Explorar</span>
+  </div>
+</section>
+
+<!-- COUNTER STRIP -->
+<div class="counter-strip">
+  <div class="counter-item reveal">
+    <span class="counter-num" data-target="100">0</span>
+    <span class="counter-label">Piezas Artesanales</span>
+  </div>
+  <div class="counter-item reveal delay-1">
+    <span class="counter-num" data-target="3">0</span>
+    <span class="counter-label">Especies de Madera</span>
+  </div>
+  <div class="counter-item reveal delay-2">
+    <span class="counter-num" data-target="1">0</span>
+    <span class="counter-label">Artesano</span>
+  </div>
+  <div class="counter-item reveal delay-3">
+    <span class="counter-num" data-target="0">∞</span>
+    <span class="counter-label">Años de Uso</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ PRODUCTS ══════════════════════════════ -->
+<section class="products">
+  <p class="section-eyebrow reveal">La Colección</p>
+  <h2 class="section-title reveal">Primer vistazo.</h2>
+  <p class="section-desc reveal">Cada pieza es moldeada, lijada y terminada a mano. Ninguna es exactamente igual a otra.</p>
+
+  <div class="boards-grid">
+
+    <!-- BOARD 1: Walnut Rectangle -->
+    <div class="board-card reveal delay-1">
+      <svg class="board-visual" viewBox="0 0 360 230" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="wal-base" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#3E1D08"/>
+            <stop offset="45%" stop-color="#2B1309"/>
+            <stop offset="100%" stop-color="#1A0D05"/>
+          </linearGradient>
+          <linearGradient id="wal-shine" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#C07030" stop-opacity=".22"/>
+            <stop offset="55%" stop-color="transparent"/>
+          </linearGradient>
+          <linearGradient id="wal-edge-l" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#7A4020" stop-opacity=".28"/>
+            <stop offset="12%" stop-color="transparent"/>
+          </linearGradient>
+          <linearGradient id="wal-edge-r" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="88%" stop-color="transparent"/>
+            <stop offset="100%" stop-color="#100805" stop-opacity=".45"/>
+          </linearGradient>
+        </defs>
+        <!-- shadow -->
+        <ellipse cx="180" cy="228" rx="150" ry="7" fill="rgba(0,0,0,.45)"/>
+        <!-- board -->
+        <rect x="12" y="12" width="336" height="206" rx="14" fill="url(#wal-base)"/>
+        <!-- grain lines -->
+        <g fill="none" stroke-linecap="round">
+          <path d="M12 42 Q100 39 180 44 Q262 49 348 41"   stroke="#4C2210" stroke-width="1.3" opacity=".52"/>
+          <path d="M12 56 Q98  53 180 58 Q265 63 348 55"   stroke="#5A2A14" stroke-width=".85" opacity=".38"/>
+          <path d="M12 72 Q105 68 180 73 Q258 78 348 70"   stroke="#3E1A0C" stroke-width="1.6" opacity=".48"/>
+          <path d="M12 88 Q96  84 180 89 Q266 94 348 86"   stroke="#4C2210" stroke-width=".9"  opacity=".38"/>
+          <path d="M12 104 Q104 100 180 105 Q258 110 348 102" stroke="#5A2A14" stroke-width="1.2" opacity=".44"/>
+          <path d="M12 120 Q98  116 180 121 Q264 126 348 118" stroke="#3E1A0C" stroke-width=".85" opacity=".38"/>
+          <path d="M12 136 Q100 132 180 137 Q260 142 348 134" stroke="#4C2210" stroke-width="1.5" opacity=".46"/>
+          <path d="M12 152 Q102 148 180 153 Q260 158 348 150" stroke="#5A2A14" stroke-width=".9"  opacity=".36"/>
+          <path d="M12 168 Q99  164 180 169 Q263 174 348 166" stroke="#3E1A0C" stroke-width="1.2" opacity=".44"/>
+          <path d="M12 184 Q100 181 180 185 Q262 189 348 182" stroke="#4C2210" stroke-width=".85" opacity=".32"/>
+          <path d="M12 198 Q103 196 180 199 Q259 202 348 196" stroke="#5A2A14" stroke-width=".7"  opacity=".26"/>
+          <!-- knot at ~65% x, 45% y -->
+          <ellipse cx="236" cy="110" rx="16" ry="11" stroke="#1C0C05" stroke-width="1.8" opacity=".7"/>
+          <ellipse cx="236" cy="110" rx="9"  ry="6"  stroke="#1C0C05" stroke-width="1.0" opacity=".5"/>
+        </g>
+        <!-- juice groove -->
+        <rect x="24" y="24" width="312" height="182" rx="8" fill="none" stroke="#9A5228" stroke-width=".75" opacity=".22"/>
+        <!-- shines -->
+        <rect x="12" y="12" width="336" height="206" rx="14" fill="url(#wal-shine)"/>
+        <rect x="12" y="12" width="336" height="206" rx="14" fill="url(#wal-edge-l)"/>
+        <rect x="12" y="12" width="336" height="206" rx="14" fill="url(#wal-edge-r)"/>
+        <!-- top edge -->
+        <path d="M26 12 Q180 10 334 12" fill="none" stroke="rgba(200,115,45,.3)" stroke-width="1.5"/>
+      </svg>
+      <div class="board-badge">Próximamente</div>
+      <div class="board-name">Nuez Clásica</div>
+      <div class="board-species">Nogal Negro Americano</div>
+    </div>
+
+    <!-- BOARD 2: Maple End Grain (center, featured) -->
+    <div class="board-card featured reveal delay-2">
+      <svg class="board-visual" viewBox="0 0 270 310" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="map-base" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#EDD5A0"/>
+            <stop offset="50%" stop-color="#D8BE82"/>
+            <stop offset="100%" stop-color="#BEA265"/>
+          </linearGradient>
+          <linearGradient id="map-shine" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="white" stop-opacity=".22"/>
+            <stop offset="45%" stop-color="transparent"/>
+          </linearGradient>
+          <linearGradient id="map-dark" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="88%" stop-color="transparent"/>
+            <stop offset="100%" stop-color="rgba(60,40,10,.35)"/>
+          </linearGradient>
+        </defs>
+        <!-- shadow -->
+        <ellipse cx="135" cy="308" rx="112" ry="7" fill="rgba(0,0,0,.45)"/>
+        <!-- board -->
+        <rect x="12" y="12" width="246" height="288" rx="12" fill="url(#map-base)"/>
+        <!-- end grain grid: hlines -->
+        <g stroke="#B8982A" stroke-width=".55" opacity=".45" fill="none">
+          <line x1="12" y1="38"  x2="258" y2="38"/>
+          <line x1="12" y1="66"  x2="258" y2="66"/>
+          <line x1="12" y1="94"  x2="258" y2="94"/>
+          <line x1="12" y1="122" x2="258" y2="122"/>
+          <line x1="12" y1="150" x2="258" y2="150"/>
+          <line x1="12" y1="178" x2="258" y2="178"/>
+          <line x1="12" y1="206" x2="258" y2="206"/>
+          <line x1="12" y1="234" x2="258" y2="234"/>
+          <line x1="12" y1="262" x2="258" y2="262"/>
+          <line x1="12" y1="290" x2="258" y2="290"/>
+          <!-- vlines -->
+          <line x1="53"  y1="12" x2="53"  y2="300"/>
+          <line x1="94"  y1="12" x2="94"  y2="300"/>
+          <line x1="135" y1="12" x2="135" y2="300"/>
+          <line x1="176" y1="12" x2="176" y2="300"/>
+          <line x1="217" y1="12" x2="217" y2="300"/>
+        </g>
+        <!-- checkerboard tint -->
+        <g opacity=".3" fill="#C8A040">
+          <rect x="12"  y="12"  width="41" height="26"/><rect x="94"  y="12"  width="41" height="26"/><rect x="176" y="12"  width="41" height="26"/>
+          <rect x="53"  y="38"  width="41" height="28"/><rect x="135" y="38"  width="41" height="28"/><rect x="217" y="38"  width="41" height="28"/>
+          <rect x="12"  y="66"  width="41" height="28"/><rect x="94"  y="66"  width="41" height="28"/><rect x="176" y="66"  width="41" height="28"/>
+          <rect x="53"  y="94"  width="41" height="28"/><rect x="135" y="94"  width="41" height="28"/><rect x="217" y="94"  width="41" height="28"/>
+          <rect x="12"  y="122" width="41" height="28"/><rect x="94"  y="122" width="41" height="28"/><rect x="176" y="122" width="41" height="28"/>
+          <rect x="53"  y="150" width="41" height="28"/><rect x="135" y="150" width="41" height="28"/><rect x="217" y="150" width="41" height="28"/>
+          <rect x="12"  y="178" width="41" height="28"/><rect x="94"  y="178" width="41" height="28"/><rect x="176" y="178" width="41" height="28"/>
+          <rect x="53"  y="206" width="41" height="28"/><rect x="135" y="206" width="41" height="28"/><rect x="217" y="206" width="41" height="28"/>
+          <rect x="12"  y="234" width="41" height="28"/><rect x="94"  y="234" width="41" height="28"/><rect x="176" y="234" width="41" height="28"/>
+          <rect x="53"  y="262" width="41" height="28"/><rect x="135" y="262" width="41" height="28"/><rect x="217" y="262" width="41" height="28"/>
+          <rect x="12"  y="290" width="41" height="10"/><rect x="94"  y="290" width="41" height="10"/><rect x="176" y="290" width="41" height="10"/>
+        </g>
+        <!-- juice groove -->
+        <rect x="24" y="24" width="222" height="264" rx="5" fill="none" stroke="#A08030" stroke-width=".7" opacity=".35"/>
+        <!-- shines -->
+        <rect x="12" y="12" width="246" height="288" rx="12" fill="url(#map-shine)"/>
+        <rect x="12" y="12" width="246" height="288" rx="12" fill="url(#map-dark)"/>
+        <!-- top edge -->
+        <path d="M24 12 Q135 10 246 12" fill="none" stroke="rgba(255,220,140,.4)" stroke-width="1.5"/>
+      </svg>
+      <div class="board-badge">Pieza Emblemática</div>
+      <div class="board-name">Mapa de Fibra Final</div>
+      <div class="board-species">Arce Duro</div>
+    </div>
+
+    <!-- BOARD 3: Cherry Paddle -->
+    <div class="board-card reveal delay-3">
+      <svg class="board-visual" viewBox="0 0 270 350" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="che-base" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#7C2E16"/>
+            <stop offset="40%" stop-color="#612010"/>
+            <stop offset="100%" stop-color="#3E1408"/>
+          </linearGradient>
+          <linearGradient id="che-shine" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#D05530" stop-opacity=".2"/>
+            <stop offset="58%" stop-color="transparent"/>
+          </linearGradient>
+          <linearGradient id="che-edge-r" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="88%" stop-color="transparent"/>
+            <stop offset="100%" stop-color="rgba(15,7,3,.45)"/>
+          </linearGradient>
+          <clipPath id="paddle-clip">
+            <rect x="100" y="12"  width="70" height="108" rx="12"/>
+            <rect x="26"  y="104" width="218" height="226" rx="36"/>
+          </clipPath>
+        </defs>
+        <!-- shadow -->
+        <ellipse cx="135" cy="348" rx="95" ry="6" fill="rgba(0,0,0,.42)"/>
+        <!-- handle -->
+        <rect x="100" y="12"  width="70" height="108" rx="12" fill="url(#che-base)"/>
+        <!-- body -->
+        <rect x="26"  y="104" width="218" height="226" rx="36" fill="url(#che-base)"/>
+        <!-- grain on handle -->
+        <g fill="none" stroke="#8B3820" stroke-linecap="round">
+          <path d="M109 28  Q135 26 161 28"  stroke-width="1.1" opacity=".42"/>
+          <path d="M107 42  Q135 40 163 42"  stroke-width=".8"  opacity=".35"/>
+          <path d="M107 57  Q135 55 163 57"  stroke-width="1.3" opacity=".38"/>
+          <path d="M107 72  Q135 70 163 72"  stroke-width=".9"  opacity=".33"/>
+          <path d="M107 87  Q135 85 163 87"  stroke-width="1.1" opacity=".38"/>
+          <path d="M107 100 Q135 98 163 100" stroke-width=".8"  opacity=".28"/>
+        </g>
+        <!-- grain on body -->
+        <g fill="none" stroke="#8B3820" stroke-linecap="round">
+          <path d="M30  132 Q90 128 135 133 Q182 138 240 131" stroke-width="1.2" opacity=".44"/>
+          <path d="M27  148 Q90 144 135 149 Q184 154 243 146" stroke-width=".85" opacity=".35"/>
+          <path d="M26  165 Q92 160 135 165 Q182 170 244 162" stroke-width="1.5" opacity=".42"/>
+          <path d="M26  182 Q90 178 135 183 Q183 188 244 180" stroke-width=".9"  opacity=".36"/>
+          <path d="M26  200 Q91 196 135 200 Q182 204 244 196" stroke-width="1.2" opacity=".44"/>
+          <path d="M26  218 Q92 214 135 218 Q183 222 244 214" stroke-width=".8"  opacity=".32"/>
+          <path d="M26  236 Q90 233 135 236 Q183 239 244 232" stroke-width="1.4" opacity=".42"/>
+          <path d="M27  254 Q91 251 135 254 Q182 257 243 250" stroke-width=".9"  opacity=".34"/>
+          <path d="M29  272 Q92 269 135 272 Q182 275 241 268" stroke-width="1.1" opacity=".40"/>
+          <path d="M33  290 Q93 288 135 290 Q180 292 237 286" stroke-width=".8"  opacity=".30"/>
+          <path d="M40  308 Q94 306 135 308 Q178 310 230 305" stroke-width=".75" opacity=".24"/>
+        </g>
+        <!-- handle hole -->
+        <ellipse cx="135" cy="56" rx="16" ry="19" fill="#1C0A05" opacity=".75"/>
+        <ellipse cx="135" cy="56" rx="13" ry="16" fill="none" stroke="#8B3820" stroke-width=".8" opacity=".45"/>
+        <!-- juice groove -->
+        <rect x="40" y="118" width="190" height="198" rx="26" fill="none" stroke="#A84025" stroke-width=".7" opacity=".28"/>
+        <!-- shines -->
+        <rect x="100" y="12"  width="70" height="108" rx="12" fill="url(#che-shine)"/>
+        <rect x="26"  y="104" width="218" height="226" rx="36" fill="url(#che-shine)"/>
+        <rect x="26"  y="104" width="218" height="226" rx="36" fill="url(#che-edge-r)"/>
+        <!-- top edge highlight -->
+        <path d="M112 12 Q135 10 158 12" fill="none" stroke="rgba(210,80,40,.28)" stroke-width="1.5"/>
+        <path d="M46  106 Q135 102 224 106" fill="none" stroke="rgba(210,80,40,.18)" stroke-width="1.5"/>
+      </svg>
+      <div class="board-badge">Próximamente</div>
+      <div class="board-name">Tabla de Pala</div>
+      <div class="board-species">Cerezo Americano</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CRAFT STRIP -->
+<section class="craft-strip">
+  <div class="craft-inner">
+    <div class="craft-text reveal">
+      <p class="section-eyebrow" style="text-align:left">El Proceso</p>
+      <h2 class="section-title" style="text-align:left;font-size:clamp(2rem,4.5vw,3.2rem)">
+        Nada<br>precipitado.
+      </h2>
+      <p class="section-desc" style="text-align:left;margin:0 0 1.5rem">
+        Cada tabla pasa por las mismas manos cuidadosas, desde el principio hasta el final.
+      </p>
+      <p style="font-size:.87rem;line-height:2.1;color:var(--cdim)">
+        Obtenemos la madera directamente de aserraderos sostenibles de maderas duras, dejando que el carácter natural
+        de la madera guíe cada pieza. Los nudos, patrones de veta y sutiles variaciones de color
+        no son defectos — son lo que hace que tu tabla sea única.
+      </p>
+      <ul class="craft-list">
+        <li>Maderas duras de origen sostenible</li>
+        <li>Moldeadas y lijadas a mano</li>
+        <li>Aceite mineral y cera de abeja aptos para alimentos</li>
+        <li>Entregadas listas para usar</li>
+      </ul>
+    </div>
+    <div class="craft-visual-wrap reveal delay-2">
+      <!-- Large tree ring illustration -->
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" fill="none" style="width:100%;max-width:380px;opacity:.85;filter:drop-shadow(0 20px 40px rgba(0,0,0,.6))">
+        <circle cx="200" cy="200" r="192" fill="#1C0E06"/>
+        <circle cx="200" cy="200" r="188" stroke="#7A4018" stroke-width="5"/>
+        <circle cx="200" cy="200" r="182" stroke="#5C3010" stroke-width="1"/>
+        <ellipse cx="200" cy="200" rx="170" ry="167" stroke="#8B4820" stroke-width="1.5"/>
+        <ellipse cx="200" cy="200" rx="155" ry="152" stroke="#7A4018" stroke-width="1.0"/>
+        <ellipse cx="200" cy="200" rx="140" ry="137" stroke="#9A5228" stroke-width="1.8"/>
+        <ellipse cx="200" cy="200" rx="124" ry="121" stroke="#7A4018" stroke-width="1.0"/>
+        <ellipse cx="200" cy="200" rx="109" ry="106" stroke="#8B4820" stroke-width="1.5"/>
+        <ellipse cx="200" cy="200" rx="93"  ry="91"  stroke="#7A4018" stroke-width="1.2"/>
+        <ellipse cx="200" cy="200" rx="78"  ry="76"  stroke="#9A5228" stroke-width="1.8"/>
+        <ellipse cx="200" cy="200" rx="62"  ry="61"  stroke="#7A4018" stroke-width="1.0"/>
+        <ellipse cx="200" cy="200" rx="47"  ry="46"  stroke="#8B4820" stroke-width="1.4"/>
+        <ellipse cx="200" cy="200" rx="33"  ry="32"  stroke="#7A4018" stroke-width="1.2"/>
+        <ellipse cx="200" cy="200" rx="20"  ry="20"  stroke="#9A5228" stroke-width="1.6"/>
+        <ellipse cx="200" cy="200" rx="9"   ry="9"   stroke="#7A4018" stroke-width="2"/>
+        <!-- rays -->
+        <line x1="200" y1="8"   x2="200" y2="392" stroke="#8B4820" stroke-width=".5" opacity=".55"/>
+        <line x1="8"   y1="200" x2="392" y2="200" stroke="#8B4820" stroke-width=".5" opacity=".55"/>
+        <line x1="46"  y1="46"  x2="354" y2="354" stroke="#8B4820" stroke-width=".4" opacity=".4"/>
+        <line x1="354" y1="46"  x2="46"  y2="354" stroke="#8B4820" stroke-width=".4" opacity=".4"/>
+        <!-- crack -->
+        <path d="M200 8 Q198 80 200 160 Q202 190 200 200" stroke="#3A1A08" stroke-width="1.1" opacity=".9"/>
+        <!-- outer bark texture -->
+        <path d="M12 200 Q14 160 20 140 Q28 118 46 100 Q66 80 90 66" stroke="#5C3010" stroke-width="1.5" fill="none" opacity=".4"/>
+        <path d="M388 200 Q386 240 380 260 Q372 282 354 300" stroke="#5C3010" stroke-width="1" fill="none" opacity=".3"/>
+        <!-- amber glow center -->
+        <circle cx="200" cy="200" r="8" fill="#D09048" opacity=".6"/>
+        <!-- text -->
+        <text x="200" y="226" text-anchor="middle" font-family="'Jost',sans-serif" font-weight="400" font-size="10" letter-spacing="5" fill="rgba(244,235,208,.5)">MOON WOOD</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ORNAMENT -->
+<div class="ornament reveal">— ✦ —</div>
+
+<!-- STORY -->
+<section class="story">
+  <div class="story-inner">
+    <blockquote class="story-quote reveal">
+      "La madera lleva <mark>memoria</mark> —<br>
+      cada veta cuenta una historia."
+    </blockquote>
+    <div style="width:48px;height:1px;background:var(--wa);margin:0 auto 2.5rem;opacity:.55"></div>
+    <p class="story-body reveal">
+      Moon Wood nació de una creencia simple: las herramientas que usamos cada día
+      merecen ser hermosas. Cada tabla se elabora con maderas duras de origen sostenible
+      y se termina con aceites y cera de abeja aptos para alimentos — construidas para desarrollar
+      carácter a lo largo de toda una vida de uso.
+    </p>
+    <p class="story-body reveal" style="margin-top:1.5rem">
+      Estamos dando los últimos toques a nuestra tienda.<br>
+      Regístrate para ser el primero en la fila.
+    </p>
+  </div>
+</section>
+
+<!-- SECOND CTA -->
+<section class="second-cta">
+  <p class="section-eyebrow reveal">Sé el Primero</p>
+  <h2 class="section-title reveal">El lanzamiento está cerca.</h2>
+  <p class="cta-sub reveal">Únete a la lista y obtén acceso anticipado, contenido detrás de escenas y ofertas del día de lanzamiento.</p>
+  <div class="email-form reveal" style="display:flex;max-width:400px;margin:0 auto">
+    <input type="email" placeholder="tu@email.com" id="footer-email" autocomplete="email">
+    <button id="footer-btn" onclick="handleSignup('footer-email','footer-btn')">Obtener Acceso Anticipado</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Moon Wood</div>
+  <ul class="footer-links">
+    <li><a href="https://www.instagram.com/moonwood.co" target="_blank" rel="noopener">Instagram</a></li>
+    <li><a href="mailto:hello@moonwood.co">Contacto</a></li>
+    <li><a href="#">Acerca de</a></li>
+    <li><a href="#">Preguntas Frecuentes</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 Moon Wood. Todos los derechos reservados.</p>
+</footer>
+
+<script>
+/* Scroll reveal */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+/* Count-up animation */
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  if (isNaN(target)) return;
+  let start = 0;
+  const dur = 1800;
+  const step = ts => {
+    if (!start) start = ts;
+    const prog = Math.min((ts - start) / dur, 1);
+    const ease = 1 - Math.pow(1 - prog, 3);
+    el.textContent = Math.round(ease * target) + (target === 100 ? '+' : '');
+    if (prog < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+const counterObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      animateCounter(e.target);
+      counterObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.counter-num[data-target]').forEach(el => counterObs.observe(el));
+
+/* Email signup */
+function handleSignup(inputId, btnId) {
+  const input = document.getElementById(inputId);
+  const btn   = document.getElementById(btnId);
+  const val   = input.value.trim();
+
+  if (!val || !/\S+@\S+\.\S+/.test(val)) {
+    input.style.borderColor = 'rgba(200,60,50,.65)';
+    input.placeholder = 'Ingresa un email válido…';
+    setTimeout(() => {
+      input.style.borderColor = '';
+      input.placeholder = 'tu@email.com';
+    }, 1800);
+    return;
+  }
+
+  btn.textContent = '✓ Estás en la lista';
+  btn.classList.add('success');
+  input.value = '';
+  input.disabled = true;
+  btn.disabled = true;
+}
+
+/* Parallax subtle on hero rings */
+window.addEventListener('scroll', () => {
+  const rings = document.querySelector('.rings-bg svg');
+  if (rings) {
+    const y = window.scrollY;
+    rings.style.transform = `rotate(${y * 0.02}deg) translateY(${y * 0.08}px)`;
+  }
+}, { passive: true });
+</script>
+</body>
+</html>
+```
